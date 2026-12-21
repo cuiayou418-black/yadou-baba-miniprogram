@@ -1,0 +1,44 @@
+<view class="page has-bottom-bar">
+  <view wx:if="{{!authorized}}" class="empty">
+    <view>当前微信账号不是商家管理员</view>
+    <view class="muted">请在云开发数据库 admins 集合中添加该微信的 openid</view>
+  </view>
+
+  <block wx:else>
+    <view class="search-box">
+      <input value="{{keyword}}" bindinput="onSearch" placeholder="搜索菜品名称" />
+    </view>
+
+    <view class="dish-card card" wx:for="{{dishes}}" wx:key="_id">
+      <view class="row">
+        <view class="dish-img">
+          <image wx:if="{{item.imageUrl}}" class="img-cover" src="{{item.imageUrl}}" mode="aspectFill" />
+          <view wx:else class="img-ph img-cover">{{item.name}}</view>
+        </view>
+        <view class="dish-main">
+          <view class="row between">
+            <text class="dish-name">{{item.name}}</text>
+            <text class="price">¥{{item.priceText}}</text>
+          </view>
+          <view class="row tags">
+            <text class="badge">{{item.category}}</text>
+            <text wx:if="{{item.spice}}" class="badge">{{item.spice}}</text>
+            <text class="badge">{{item.onSale ? '在售' : '已下架'}}</text>
+            <text class="muted">销量 {{item.sales || 0}}</text>
+          </view>
+          <view class="row actions">
+            <view class="btn btn-primary btn-sm" data-id="{{item._id}}" bindtap="goEdit">编辑</view>
+            <view class="btn btn-ghost btn-sm" data-id="{{item._id}}" data-on-sale="{{item.onSale}}" catchtap="toggleSale">{{item.onSale ? '下架' : '上架'}}</view>
+            <view class="btn btn-danger btn-sm" data-id="{{item._id}}" catchtap="removeDish">删除</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{!loading && !dishes.length}}" class="empty">暂无菜品</view>
+  </block>
+
+  <view wx:if="{{authorized}}" class="fixed-bottom">
+    <button class="btn btn-primary btn-block" bindtap="goEdit">新增菜品</button>
+  </view>
+</view>

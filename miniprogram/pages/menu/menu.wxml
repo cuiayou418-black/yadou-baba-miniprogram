@@ -1,0 +1,97 @@
+<view class="menu-page">
+  <view class="menu-header">
+    <view class="search-bar">
+      <view class="ico"></view>
+      <input value="{{keyword}}" bindinput="onSearch" placeholder="搜索菜品名称" />
+      <text wx:if="{{keyword}}" class="search-clear" catchtap="clearSearch">清除</text>
+    </view>
+
+    <view class="shop-card card">
+      <view class="shop-logo">鸭</view>
+      <view class="shop-main">
+        <view class="shop-name">{{shop.name}}</view>
+        <view class="muted shop-desc">本市区一份起送 · 免费配送</view>
+        <view class="muted shop-desc">外地可抽真空邮寄</view>
+      </view>
+      <view class="shop-phone" data-phone="{{shop.phones[0]}}" catchtap="callPhone">
+        <view class="ico ico-phone"></view>
+        <text>电话</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-wrap">
+    <scroll-view class="side" scroll-y>
+      <block wx:for="{{categories}}" wx:key="_id">
+        <view class="side-item {{activeIndex === index ? 'active' : ''}}" data-index="{{index}}" bindtap="selectCategory">
+          {{item.name}}
+        </view>
+      </block>
+    </scroll-view>
+
+    <scroll-view class="main" scroll-y bindscrolltolower="loadMore" lower-threshold="120">
+      <view class="main-inner">
+        <view wx:if="{{searchMode}}" class="search-tip muted">「{{keyword}}」的搜索结果</view>
+        <block wx:if="{{loading}}">
+          <view class="sk-card" wx:for="{{[1, 2, 3]}}" wx:key="*this">
+            <view class="sk-img"></view>
+            <view class="sk-lines">
+              <view class="sk-line" style="width:70%;"></view>
+              <view class="sk-line short"></view>
+              <view class="sk-line short"></view>
+            </view>
+          </view>
+        </block>
+
+        <block wx:else>
+          <block wx:for="{{dishes}}" wx:key="_id">
+            <view class="dish-row">
+              <view class="dish-img" data-id="{{item._id}}" bindtap="goDetail">
+                <image wx:if="{{item.imageUrl}}" class="img-cover" src="{{item.imageUrl}}" mode="aspectFill" lazy-load />
+                <view wx:else class="img-ph img-cover">{{item.name}}</view>
+              </view>
+              <view class="dish-main">
+                <view class="dish-name" data-id="{{item._id}}" bindtap="goDetail">{{item.name}}</view>
+                <view class="row dish-tags">
+                  <text wx:if="{{item.spice}}" class="badge spice-{{item.spiceIndex}}">{{item.spice}}</text>
+                  <block wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">
+                    <text class="badge">{{tag}}</text>
+                  </block>
+                </view>
+                <view class="muted desc">{{item.desc}}</view>
+                <view class="row between dish-bottom">
+                  <text class="price dish-price"><text class="unit">¥</text>{{item.priceText}}</text>
+                  <block wx:if="{{item.condiments.length}}">
+                    <view class="btn btn-primary btn-sm" data-id="{{item._id}}" catchtap="goDetail">选小料</view>
+                  </block>
+                  <block wx:else>
+                    <view wx:if="{{countMap[item._id]}}" class="stepper">
+                      <view class="btn-round" data-item="{{item}}" data-step="-1" catchtap="changeCount">-</view>
+                      <text class="num">{{countMap[item._id]}}</text>
+                      <view class="btn-round {{justAddedKey === item._id ? 'pop' : ''}}" data-item="{{item}}" data-step="1" catchtap="changeCount">+</view>
+                    </view>
+                    <view wx:else class="btn btn-primary btn-sm {{justAddedKey === item._id ? 'pop' : ''}}" data-item="{{item}}" catchtap="addDish">加入购物车</view>
+                  </block>
+                </view>
+              </view>
+            </view>
+          </block>
+          <view wx:if="{{dishes.length === 0}}" class="empty">
+            <view class="empty-art"></view>
+            <view class="empty-hint">{{searchMode ? '没有找到相关菜品' : '该分类暂无菜品'}}</view>
+          </view>
+          <view wx:if="{{!searchMode && !hasMore && dishes.length}}" class="muted list-foot">已经到底啦</view>
+          <view wx:if="{{!searchMode && hasMore && dishes.length}}" class="muted list-foot">上拉加载更多</view>
+        </block>
+        <view class="list-end"></view>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+
+<view wx:if="{{totalCount > 0}}" class="fixed-bottom">
+  <view class="bar-info">
+    <text class="bar-count">已选 {{totalCount}} 件 · 免配送费</text>
+  </view>
+  <button class="btn btn-primary btn-sm" bindtap="goCart">去结算</button>
+</view>

@@ -1,0 +1,64 @@
+<view class="page has-bottom-bar" wx:if="{{order}}">
+  <view class="card status-card">
+    <view class="row between">
+      <text class="status-text">{{order.statusLabel}}</text>
+      <text class="badge status-{{order.status}}">{{order.statusLabel}}</text>
+    </view>
+    <view class="muted">{{order.timeText}} 下单</view>
+  </view>
+
+  <view class="card">
+    <view class="title">配送信息</view>
+    <view class="divider"></view>
+    <view class="info-line">联系人：{{order.name}} {{order.phone}}</view>
+    <view class="info-line">地址：{{order.address}}</view>
+    <view wx:if="{{order.remark}}" class="info-line">备注：{{order.remark}}</view>
+  </view>
+
+  <view class="card">
+    <view class="title">菜品明细</view>
+    <view class="divider"></view>
+    <block wx:for="{{order.items}}" wx:key="dishId">
+      <view class="row between dish-line">
+        <view>
+          <view class="row">
+            <text>{{item.name}}</text>
+            <text wx:if="{{item.spice}}" class="badge">{{item.spice}}</text>
+            <block wx:for="{{item.condiments}}" wx:for-item="c" wx:key="*this">
+              <text class="badge">{{c}}</text>
+            </block>
+          </view>
+        </view>
+        <text class="muted">× {{item.count}}</text>
+        <text class="price">¥{{item.subText}}</text>
+      </view>
+    </block>
+    <view class="divider"></view>
+    <view class="row between pay-line">
+      <text class="muted">支付方式</text>
+      <text>{{order.payMethodLabel}} · {{order.payStatusLabel}}</text>
+    </view>
+    <view class="row between pay-line">
+      <text class="muted">配送费</text>
+      <text>免费</text>
+    </view>
+    <view class="row between">
+      <text>合计</text>
+      <text class="price total">¥{{order.totalText}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">联系商家</view>
+    <view class="phone-row">
+      <block wx:for="{{shop.phones}}" wx:key="*this">
+        <view class="phone-btn" data-phone="{{item}}" bindtap="callPhone">{{item}}</view>
+      </block>
+    </view>
+    <view class="muted">{{shop.notice}}</view>
+  </view>
+
+  <view wx:if="{{order.status === 'pending'}}" class="fixed-bottom">
+    <button class="btn btn-danger btn-block" bindtap="cancelOrder">取消订单</button>
+  </view>
+</view>

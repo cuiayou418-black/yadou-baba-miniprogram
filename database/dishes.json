@@ -1,0 +1,17 @@
+{"name": "香辣鸭头", "price": 68, "category": "招牌菜", "desc": "卤香入味，微辣更香，招牌必点", "tags": ["适合微辣嘴", "适合下酒"], "spice": "微辣", "condiments": ["香菜", "葱", "蒜蓉"], "imageUrl": "", "sort": 1, "sales": 0, "onSale": true}
+{"name": "香辣鸭舌", "price": 88, "category": "招牌菜", "desc": "麻辣鲜香，越嚼越香", "tags": ["适合微辣嘴", "适合下酒"], "spice": "微辣", "condiments": ["香菜", "葱", "蒜蓉"], "imageUrl": "", "sort": 2, "sales": 0, "onSale": true}
+{"name": "脆脆虾", "price": 68, "category": "招牌菜", "desc": "外酥里嫩，一口一个", "tags": ["适合微辣嘴", "适合小朋友"], "spice": "微辣", "condiments": ["香菜", "葱"], "imageUrl": "", "sort": 3, "sales": 0, "onSale": true}
+{"name": "香香鸭", "price": 58, "category": "招牌菜", "desc": "鸭肉有嚼劲，配料更好吃", "tags": ["鸭肉有嚼劲", "配料更好吃"], "spice": "微辣", "condiments": ["香菜", "葱", "蒜蓉"], "imageUrl": "", "sort": 4, "sales": 0, "onSale": true}
+{"name": "香辣脆脆翅", "price": 68, "category": "招牌菜", "desc": "香脆入味，干饭首选", "tags": ["适合干饭", "香脆入味"], "spice": "中辣", "condiments": ["香菜", "葱"], "imageUrl": "", "sort": 5, "sales": 0, "onSale": true}
+{"name": "蟹脚捞粉", "price": 68, "category": "主食", "desc": "蟹脚鲜辣，粉条吸汁", "tags": ["偏辣", "饱腹首选"], "spice": "重辣", "condiments": ["香菜", "葱", "小米椒"], "imageUrl": "", "sort": 6, "sales": 0, "onSale": true}
+{"name": "萍乡小炒肉", "price": 68, "category": "干饭菜", "desc": "锅气十足，好吃推荐", "tags": ["好吃推荐", "适合中辣"], "spice": "中辣", "condiments": ["葱", "小米椒"], "imageUrl": "", "sort": 7, "sales": 0, "onSale": true}
+{"name": "爆爆猪头肉", "price": 58, "category": "干饭菜", "desc": "香辣爆炒，越吃越香", "tags": ["适合干饭", "适合中辣"], "spice": "中辣", "condiments": ["香菜", "葱", "蒜蓉"], "imageUrl": "", "sort": 8, "sales": 0, "onSale": true}
+{"name": "火爆嫩牛肉", "price": 68, "category": "招牌菜", "desc": "孜然香味，香辣嫩滑", "tags": ["孜然香味", "香辣嫩滑"], "spice": "中辣", "condiments": ["香菜", "葱"], "imageUrl": "", "sort": 9, "sales": 0, "onSale": true}
+{"name": "话梅排骨", "price": 68, "category": "招牌菜", "desc": "酸甜开胃，小朋友最爱", "tags": ["甜口", "适合小朋友"], "spice": "不辣", "condiments": [], "imageUrl": "", "sort": 10, "sales": 0, "onSale": true}
+{"name": "黄豆焖鸡爪", "price": 68, "category": "干饭菜", "desc": "软烂脱骨，黄豆吸味", "tags": ["软烂脱骨", "适合干饭"], "spice": "微辣", "condiments": ["香菜", "葱"], "imageUrl": "", "sort": 11, "sales": 0, "onSale": true}
+{"name": "香辣牛蛙", "price": 68, "category": "招牌菜", "desc": "肉质鲜嫩，酸辣过瘾", "tags": ["肉质鲜嫩", "酸辣过瘾"], "spice": "重辣", "condiments": ["香菜", "葱", "小米椒"], "imageUrl": "", "sort": 12, "sales": 0, "onSale": true}
+{"name": "雪里红牛肉拌面", "price": 68, "category": "主食", "desc": "酱香入味，主食首选", "tags": ["酱香入味", "主食首选"], "spice": "微辣", "condiments": ["香菜", "葱", "醋"], "imageUrl": "", "sort": 13, "sales": 0, "onSale": true}
+{"name": "田螺小龙虾", "price": 68, "category": "下酒菜", "desc": "鲜辣够味，下酒神器", "tags": ["鲜辣够味", "下酒神器"], "spice": "中辣", "condiments": ["香菜", "蒜蓉"], "imageUrl": "", "sort": 14, "sales": 0, "onSale": true}
+{"name": "脆脆辣子鸡", "price": 58, "category": "招牌菜", "desc": "干香酥脆，越嚼越香", "tags": ["干香酥脆", "越嚼越香"], "spice": "重辣", "condiments": ["香菜", "葱"], "imageUrl": "", "sort": 15, "sales": 0, "onSale": true}
+{"name": "酸辣鸭胗", "price": 48, "category": "下酒菜", "desc": "爽脆开胃，下饭必备", "tags": ["爽脆开胃", "下饭必备"], "spice": "中辣", "condiments": ["香菜", "小米椒"], "imageUrl": "", "sort": 16, "sales": 0, "onSale": true}
+{"name": "米饭", "price": 1, "category": "主食", "desc": "1 元/份，请在备注中注明份数", "tags": ["按份加购"], "spice": "不辣", "condiments": [], "imageUrl": "", "sort": 90, "sales": 0, "onSale": true}

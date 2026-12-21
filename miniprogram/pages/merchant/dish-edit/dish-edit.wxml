@@ -1,0 +1,73 @@
+<view class="page has-bottom-bar">
+  <view class="card">
+    <view class="field">
+      <text class="label">菜品名称</text>
+      <input value="{{form.name}}" data-field="name" bindinput="onInput" placeholder="如：香辣鸭头" />
+    </view>
+    <view class="field">
+      <text class="label">价格（元）</text>
+      <input value="{{form.price}}" data-field="price" bindinput="onInput" type="digit" placeholder="68" />
+    </view>
+    <view class="field">
+      <text class="label">分类</text>
+      <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategory">
+        <view class="picker-text">{{form.category || '请选择分类'}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <text class="label">辣度</text>
+      <picker mode="selector" range="{{spiceOptions}}" value="{{spiceIndex}}" bindchange="onSpice">
+        <view class="picker-text">{{form.spice}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <text class="label">标签</text>
+      <input value="{{form.tags}}" data-field="tags" bindinput="onInput" placeholder="用、分隔，如：适合下酒、微辣" />
+    </view>
+    <view class="field">
+      <text class="label">排序值</text>
+      <input value="{{form.sort}}" data-field="sort" bindinput="onInput" type="number" placeholder="数字越小越靠前" />
+    </view>
+    <view class="field">
+      <text class="label">在售</text>
+      <switch checked="{{form.onSale}}" bindchange="onSaleChange" color="#8C6248" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row between">
+      <text class="title">可选小料</text>
+      <text class="muted">免费，多选</text>
+    </view>
+    <view class="chips-wrap">
+      <block wx:for="{{condimentOptions}}" wx:key="name">
+        <view class="chip {{item.checked ? 'active' : ''}}" data-index="{{index}}" bindtap="toggleCondiment">{{item.name}}</view>
+      </block>
+    </view>
+    <view wx:if="{{!condimentOptions.length}}" class="muted">请先在云数据库 condiments 集合中添加小料</view>
+  </view>
+
+  <view class="card">
+    <view class="title">菜品图片（云端存储）</view>
+    <view class="row image-row">
+      <view class="img-preview">
+        <image wx:if="{{form.imageUrl}}" class="img-cover" src="{{form.imageUrl}}" mode="aspectFill" />
+        <view wx:else class="img-ph img-cover">暂无图片</view>
+      </view>
+      <view class="btn btn-ghost btn-sm" bindtap="chooseImage">选择并上传图片</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">菜品描述</view>
+    <textarea class="textarea-box" value="{{form.desc}}" data-field="desc" bindinput="onInput" placeholder="一句话介绍口味与推荐场景" />
+  </view>
+
+  <view wx:if="{{dishId}}" class="card">
+    <button class="btn btn-danger btn-block" bindtap="removeDish">删除该菜品</button>
+  </view>
+
+  <view class="fixed-bottom">
+    <button class="btn btn-primary btn-block" bindtap="save">保存</button>
+  </view>
+</view>

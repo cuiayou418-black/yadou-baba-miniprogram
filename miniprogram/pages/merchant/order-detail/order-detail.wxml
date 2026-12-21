@@ -1,0 +1,48 @@
+<view class="page has-bottom-bar" wx:if="{{order}}">
+  <view class="card">
+    <view class="row between">
+      <text class="status-text">{{order.statusLabel}}</text>
+      <text class="badge status-{{order.status}}">{{order.statusLabel}}</text>
+    </view>
+    <view class="muted">{{order.timeText}} 下单 · 单号 {{order.orderNo}}</view>
+  </view>
+
+  <view class="card">
+    <view class="title">客户信息</view>
+    <view class="divider"></view>
+    <view class="info-line">联系人：{{order.name}}</view>
+    <view class="info-line">手机号：{{order.phone}}</view>
+    <view class="info-line">配送地址：{{order.address}}</view>
+    <view wx:if="{{order.remark}}" class="info-line remark">备注：{{order.remark}}</view>
+    <button class="btn btn-ghost btn-block call-btn" data-phone="{{order.phone}}" bindtap="callPhone">拨打客户电话</button>
+  </view>
+
+  <view class="card">
+    <view class="title">菜品明细</view>
+    <view class="divider"></view>
+    <block wx:for="{{order.items}}" wx:key="dishId">
+      <view class="row between dish-line">
+        <text>{{item.name}}<text wx:if="{{item.spice}}" class="badge">{{item.spice}}</text><block wx:for="{{item.condiments}}" wx:for-item="c" wx:key="*this"><text class="badge">{{c}}</text></block></text>
+        <text class="muted">¥{{item.priceText}} × {{item.count}}</text>
+        <text class="price">¥{{item.subText}}</text>
+      </view>
+    </block>
+    <view class="divider"></view>
+    <view class="row between pay-line">
+      <text class="muted">支付方式</text>
+      <text>{{order.payMethodLabel}} · {{order.payStatusLabel}}</text>
+    </view>
+    <view class="row between">
+      <text>应收合计</text>
+      <text class="price total">¥{{order.totalText}}</text>
+    </view>
+    <button wx:if="{{order.payStatus !== 'paid'}}" class="btn btn-ghost btn-block mark-btn" bindtap="markPaid">标记已收款</button>
+  </view>
+
+  <view wx:if="{{order.status !== 'completed' && order.status !== 'cancelled'}}" class="fixed-bottom">
+    <button wx:if="{{order.status === 'pending'}}" class="btn btn-danger btn-block" data-status="cancelled" bindtap="updateStatus">取消订单</button>
+    <button wx:if="{{order.status === 'pending'}}" class="btn btn-primary btn-block" data-status="accepted" bindtap="updateStatus">接单备餐</button>
+    <button wx:if="{{order.status === 'accepted'}}" class="btn btn-primary btn-block" data-status="delivering" bindtap="updateStatus">开始配送</button>
+    <button wx:if="{{order.status === 'delivering'}}" class="btn btn-primary btn-block" data-status="completed" bindtap="updateStatus">标记完成</button>
+  </view>
+</view>

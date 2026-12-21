@@ -1,0 +1,1 @@
+{"openid": "替换为商家微信的openid", "name": "商家管理员", "remark": "登录后由 login 云函数返回的 openid 填入此处"}

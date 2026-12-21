@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/menu/menu",
+    "pages/detail/detail",
+    "pages/cart/cart",
+    "pages/orders/orders",
+    "pages/order-detail/order-detail",
+    "pages/profile/profile",
+    "pages/address/address",
+    "pages/merchant/orders/orders",
+    "pages/merchant/order-detail/order-detail",
+    "pages/merchant/dishes/dishes",
+    "pages/merchant/dish-edit/dish-edit"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#8C6248",
+    "navigationBarTitleText": "鸭头爸爸",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F6F2EC"
+  },
+  "tabBar": {
+    "custom": false,
+    "color": "#9B8B7A",
+    "selectedColor": "#8C6248",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/menu/menu",
+        "text": "点单"
+      },
+      {
+        "pagePath": "pages/cart/cart",
+        "text": "购物车"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "我的订单"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

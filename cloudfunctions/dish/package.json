@@ -1,0 +1,9 @@
+{
+  "name": "dish",
+  "version": "1.0.0",
+  "description": "菜品：商家端列表、详情、保存、上下架、删除",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

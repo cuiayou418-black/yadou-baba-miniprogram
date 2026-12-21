@@ -1,0 +1,1 @@
+{"type":"config","enabled":true,"templateId":"替换为订阅消息模板ID","page":"pages/merchant/orders/orders","miniprogramState":"trial","fieldMap":{"character_string3":"orderNo","time7":"timeText","thing17":"addressText","phone_number16":"phoneText","thing6":"itemsWithAmountText"}}

@@ -1,0 +1,43 @@
+.status-text {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #8C6248;
+}
+
+.info-line {
+  font-size: 26rpx;
+  color: #6B5445;
+  padding: 6rpx 0;
+}
+
+.dish-line {
+  padding: 10rpx 0;
+}
+
+.pay-line {
+  padding: 8rpx 0;
+}
+
+.total {
+  font-size: 34rpx;
+}
+
+.phone-row {
+  display: flex;
+  margin: 16rpx 0;
+}
+
+.phone-btn {
+  flex: 1;
+  text-align: center;
+  background: #F3E9DD;
+  color: #8C6248;
+  border-radius: 28rpx;
+  padding: 12rpx 0;
+  font-size: 26rpx;
+  margin-right: 16rpx;
+}
+
+.phone-btn:last-child {
+  margin-right: 0;
+}

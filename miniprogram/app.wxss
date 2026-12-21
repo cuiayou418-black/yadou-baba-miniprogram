@@ -1,0 +1,652 @@
+/* 鸭头爸爸 · 全局样式：暖棕主色 + 米色底，简洁移动端信息层级 */
+page {
+  background: #F6F2EC;
+  color: #3B2E25;
+  font-size: 28rpx;
+  line-height: 1.5;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+view, text, input, textarea, button, image {
+  box-sizing: border-box;
+}
+
+.page {
+  padding: 24rpx 24rpx calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(140, 98, 72, 0.06);
+}
+
+.card + .card {
+  margin-top: 20rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.between {
+  justify-content: space-between;
+}
+
+.muted {
+  color: #9B8B7A;
+  font-size: 24rpx;
+}
+
+.title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #3B2E25;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 32rpx 0 16rpx;
+}
+
+.section-title .title {
+  font-size: 30rpx;
+}
+
+.price {
+  color: #C4402F;
+  font-weight: 600;
+}
+
+.price .unit {
+  font-size: 22rpx;
+  margin-right: 2rpx;
+}
+
+.divider {
+  height: 2rpx;
+  background: #F0E8DE;
+  margin: 16rpx 0;
+}
+
+.btn {
+  height: 72rpx;
+  line-height: 72rpx;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+  text-align: center;
+  border: none;
+}
+
+.btn::after {
+  border: none;
+}
+
+.btn-primary {
+  background: #8C6248;
+  color: #FFFFFF;
+}
+
+.btn-danger {
+  background: #C4402F;
+  color: #FFFFFF;
+}
+
+.btn-ghost {
+  background: #FFFFFF;
+  color: #6B5445;
+  border: 2rpx solid #E0D3C4;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-sm {
+  height: 56rpx;
+  line-height: 56rpx;
+  border-radius: 28rpx;
+  font-size: 24rpx;
+  padding: 0 24rpx;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  background: #F3E9DD;
+  color: #8C6248;
+  margin-right: 8rpx;
+}
+
+.badge.spice-0 { background: #FDF2E4; color: #B77A2C; }
+.badge.spice-1 { background: #FCE9E2; color: #C4402F; }
+.badge.spice-2 { background: #FBDCD3; color: #B02E1E; }
+.badge.spice-3 { background: #F7CFC6; color: #8E2113; }
+
+.badge.status-pending { background: #FDF2E4; color: #B77A2C; }
+.badge.status-accepted { background: #E9F0FB; color: #3A6BB5; }
+.badge.status-delivering { background: #E7F4EE; color: #2E7D5B; }
+.badge.status-completed { background: #F0E8DE; color: #6B5445; }
+.badge.status-cancelled { background: #F1F1F1; color: #9B8B7A; }
+
+/* 菜品图片占位：未上传云存储图片时统一风格展示 */
+.img-ph {
+  background: #EDE4D8;
+  color: #B49A7E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.img-cover {
+  width: 100%;
+  height: 100%;
+  border-radius: 12rpx;
+}
+
+/* 数量步进器 */
+.stepper {
+  display: flex;
+  align-items: center;
+}
+
+.stepper .btn-round {
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 44rpx;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 32rpx;
+  color: #FFFFFF;
+  background: #8C6248;
+}
+
+.stepper .btn-round.disabled {
+  background: #E0D3C4;
+}
+
+.stepper .num {
+  min-width: 56rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #3B2E25;
+}
+
+/* 表单 */
+.field {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #F0E8DE;
+}
+
+.field .label {
+  width: 160rpx;
+  color: #6B5445;
+  font-size: 28rpx;
+}
+
+.field input,
+.field textarea {
+  flex: 1;
+  font-size: 28rpx;
+  color: #3B2E25;
+}
+
+.textarea-box {
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  width: 100%;
+  font-size: 28rpx;
+  min-height: 140rpx;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 8rpx 20rpx;
+  border-radius: 28rpx;
+  background: #F3E9DD;
+  color: #6B5445;
+  font-size: 24rpx;
+  margin: 0 12rpx 12rpx 0;
+}
+
+.chip.active {
+  background: #8C6248;
+  color: #FFFFFF;
+}
+
+.empty {
+  text-align: center;
+  padding: 120rpx 0;
+  color: #9B8B7A;
+  font-size: 28rpx;
+}
+
+.fixed-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #FFFFFF;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 16rpx rgba(140, 98, 72, 0.08);
+  display: flex;
+  align-items: center;
+  z-index: 10;
+}
+
+.has-bottom-bar {
+  padding-bottom: 160rpx;
+}
+
+/* 底部结算栏：首页与点单页只展示件数，不展示总价 */
+.bar-count {
+  font-size: 28rpx;
+  color: #3B2E25;
+  font-weight: 600;
+}
+
+/* 骨架屏 */
+.sk-card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.sk-img {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  background: #EFE8DE;
+  animation: sk-pulse 1.2s ease-in-out infinite;
+}
+
+.sk-lines {
+  flex: 1;
+  margin-left: 18rpx;
+}
+
+.sk-line {
+  height: 26rpx;
+  border-radius: 8rpx;
+  background: #EFE8DE;
+  margin-bottom: 14rpx;
+  animation: sk-pulse 1.2s ease-in-out infinite;
+}
+
+.sk-line.short {
+  width: 60%;
+}
+
+@keyframes sk-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* 加购/操作微动效 */
+.pop {
+  animation: pop-scale 0.3s ease;
+}
+
+@keyframes pop-scale {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* 单选行（支付方式等） */
+.radio-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #F0E8DE;
+}
+
+.radio-item:last-child {
+  border-bottom: none;
+}
+
+.radio-main {
+  flex: 1;
+}
+
+.radio-label {
+  font-size: 28rpx;
+  color: #3B2E25;
+}
+
+.radio-desc {
+  font-size: 22rpx;
+  color: #9B8B7A;
+}
+
+.radio-dot {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  border: 2rpx solid #C9B7A4;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.radio-dot.on {
+  border-color: #8C6248;
+}
+
+.radio-dot.on::after {
+  content: '';
+  position: absolute;
+  left: 6rpx;
+  top: 6rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #8C6248;
+}
+
+.radio-item.disabled {
+  opacity: 0.5;
+}
+
+/* 多选 chips（小料） */
+.chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16rpx;
+}
+
+/* 统一线性图标：纯 CSS 绘制，风格一致，不使用 Emoji */
+.ico {
+  width: 44rpx;
+  height: 44rpx;
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+}
+
+.ico::before,
+.ico::after {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.ico-menu::before {
+  left: 6rpx;
+  top: 10rpx;
+  width: 32rpx;
+  height: 24rpx;
+  border-top: 4rpx solid currentColor;
+  border-bottom: 4rpx solid currentColor;
+}
+
+.ico-menu::after {
+  left: 6rpx;
+  top: 20rpx;
+  width: 32rpx;
+  height: 4rpx;
+  background: currentColor;
+}
+
+.ico-order::before {
+  left: 8rpx;
+  top: 6rpx;
+  width: 28rpx;
+  height: 32rpx;
+  border: 4rpx solid currentColor;
+  border-radius: 4rpx;
+}
+
+.ico-order::after {
+  left: 14rpx;
+  top: 14rpx;
+  width: 16rpx;
+  height: 4rpx;
+  background: currentColor;
+  box-shadow: 0 8rpx 0 currentColor;
+}
+
+.ico-address::before {
+  left: 8rpx;
+  top: 6rpx;
+  width: 28rpx;
+  height: 28rpx;
+  border: 4rpx solid currentColor;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+}
+
+.ico-address::after {
+  left: 19rpx;
+  top: 15rpx;
+  width: 8rpx;
+  height: 8rpx;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.ico-phone::before {
+  left: 10rpx;
+  top: 7rpx;
+  width: 24rpx;
+  height: 30rpx;
+  border: 4rpx solid currentColor;
+  border-radius: 10rpx 10rpx 4rpx 4rpx;
+}
+
+.ico-phone::after {
+  left: 16rpx;
+  top: 14rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border: 4rpx solid currentColor;
+  border-radius: 50%;
+}
+
+.ico-cart::before {
+  left: 6rpx;
+  top: 10rpx;
+  width: 32rpx;
+  height: 24rpx;
+  border: 4rpx solid currentColor;
+  border-radius: 4rpx;
+}
+
+.ico-cart::after {
+  left: 14rpx;
+  top: 4rpx;
+  width: 16rpx;
+  height: 10rpx;
+  border: 4rpx solid currentColor;
+  border-bottom: none;
+  border-radius: 8rpx 8rpx 0 0;
+}
+
+.ico-user::before {
+  left: 14rpx;
+  top: 6rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border: 4rpx solid currentColor;
+  border-radius: 50%;
+}
+
+.ico-user::after {
+  left: 8rpx;
+  top: 26rpx;
+  width: 28rpx;
+  height: 14rpx;
+  border: 4rpx solid currentColor;
+  border-bottom: none;
+  border-radius: 16rpx 16rpx 0 0;
+}
+
+.ico-arrow::before {
+  left: 12rpx;
+  top: 12rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-top: 4rpx solid currentColor;
+  border-right: 4rpx solid currentColor;
+  transform: rotate(45deg);
+}
+
+/* 功能宫格 */
+.quick-grid {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 28rpx 8rpx;
+}
+
+.quick-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #8C6248;
+}
+
+.quick-label {
+  font-size: 27rpx;
+  color: #3B2E25;
+  margin-top: 12rpx;
+}
+
+.quick-desc {
+  font-size: 20rpx;
+  color: #9B8B7A;
+  margin-top: 4rpx;
+}
+
+.quick-sep {
+  width: 2rpx;
+  height: 64rpx;
+  background: #F0E8DE;
+  align-self: center;
+}
+
+/* 搜索框 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  height: 68rpx;
+  background: #FFFFFF;
+  border-radius: 34rpx;
+  padding: 0 24rpx;
+}
+
+.search-bar .ico {
+  width: 32rpx;
+  height: 32rpx;
+  border: 4rpx solid #9B8B7A;
+  border-radius: 50%;
+  color: #9B8B7A;
+}
+
+.search-bar .ico::after {
+  left: 22rpx;
+  top: 22rpx;
+  width: 12rpx;
+  height: 4rpx;
+  background: #9B8B7A;
+  transform: rotate(45deg);
+}
+
+.search-bar input {
+  flex: 1;
+  margin-left: 16rpx;
+  font-size: 26rpx;
+}
+
+/* 列表菜单 */
+.menu-list {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 24rpx;
+  border-bottom: 2rpx solid #F0E8DE;
+  color: #8C6248;
+}
+
+.menu-row:last-child {
+  border-bottom: none;
+}
+
+.menu-row .ico {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.menu-row-text {
+  flex: 1;
+  margin-left: 20rpx;
+  font-size: 28rpx;
+  color: #3B2E25;
+}
+
+.menu-row .ico-arrow {
+  width: 28rpx;
+  height: 28rpx;
+  color: #B8A796;
+}
+
+/* 空状态插画（纯 CSS 图形） */
+.empty-art {
+  width: 180rpx;
+  height: 140rpx;
+  margin: 0 auto 28rpx;
+  position: relative;
+}
+
+.empty-art::before {
+  content: '';
+  position: absolute;
+  left: 30rpx;
+  top: 34rpx;
+  width: 120rpx;
+  height: 88rpx;
+  border: 6rpx solid #E3D6C6;
+  border-radius: 12rpx;
+}
+
+.empty-art::after {
+  content: '';
+  position: absolute;
+  left: 30rpx;
+  top: 34rpx;
+  width: 120rpx;
+  height: 30rpx;
+  border-bottom: 6rpx solid #E3D6C6;
+  transform: rotate(-18deg);
+}
+
+.empty-hint {
+  font-size: 26rpx;
+  color: #9B8B7A;
+  margin-bottom: 32rpx;
+}

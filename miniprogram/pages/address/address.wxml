@@ -1,0 +1,49 @@
+<view class="page">
+  <view wx:if="{{!loading && !addresses.length && !editing}}" class="empty">
+    <view>还没有地址</view>
+    <view class="btn btn-primary go-btn" bindtap="startAdd">新增地址</view>
+  </view>
+
+  <block wx:for="{{addresses}}" wx:key="id">
+    <view class="addr-card card" data-item="{{item}}" bindtap="selectAddress">
+      <view class="row between">
+        <text class="addr-name">{{item.name}} {{item.phone}}</text>
+        <text wx:if="{{item.isDefault}}" class="badge">默认</text>
+      </view>
+      <view class="addr-text">{{item.address}}</view>
+      <view wx:if="{{mode !== 'select'}}" class="row addr-actions">
+        <view class="btn btn-ghost btn-sm" data-id="{{item.id}}" catchtap="setDefault">设为默认</view>
+        <view class="btn btn-primary btn-sm" data-item="{{item}}" catchtap="startEdit">编辑</view>
+        <view class="btn btn-danger btn-sm" data-id="{{item.id}}" catchtap="removeAddress">删除</view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:if="{{editing}}" class="card">
+    <view class="title">{{editing.id ? '编辑地址' : '新增地址'}}</view>
+    <view class="field">
+      <text class="label">联系人</text>
+      <input value="{{form.name}}" data-field="name" bindinput="onInput" placeholder="请输入姓名" />
+    </view>
+    <view class="field">
+      <text class="label">手机号</text>
+      <input value="{{form.phone}}" data-field="phone" bindinput="onInput" type="number" maxlength="11" placeholder="请输入手机号" />
+    </view>
+    <view class="field">
+      <text class="label">详细地址</text>
+      <input value="{{form.address}}" data-field="address" bindinput="onInput" placeholder="本市区一份起送，请填写到门牌号" />
+    </view>
+    <view class="field">
+      <text class="label">设为默认</text>
+      <switch checked="{{form.isDefault}}" bindchange="onDefaultChange" color="#8C6248" />
+    </view>
+    <view class="row form-actions">
+      <button class="btn btn-ghost" bindtap="cancelEdit">取消</button>
+      <button class="btn btn-primary" bindtap="saveAddress">保存</button>
+    </view>
+  </view>
+
+  <view wx:if="{{!editing && addresses.length}}" class="fixed-bottom">
+    <button class="btn btn-primary btn-block" bindtap="startAdd">新增地址</button>
+  </view>
+</view>

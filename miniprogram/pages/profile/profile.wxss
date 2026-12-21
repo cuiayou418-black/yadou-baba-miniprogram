@@ -1,0 +1,138 @@
+.profile-page {
+  padding-top: 0;
+}
+
+.profile-hero {
+  position: relative;
+  margin: -24rpx -24rpx 20rpx;
+  padding: 40rpx 24rpx 0;
+  background: linear-gradient(135deg, #8C6248, #B08A67);
+  overflow: hidden;
+}
+
+.hero-deco {
+  position: absolute;
+  right: -60rpx;
+  top: -80rpx;
+  width: 260rpx;
+  height: 260rpx;
+  border-radius: 50%;
+  border: 36rpx solid rgba(255, 255, 255, 0.08);
+}
+
+.user-card {
+  position: relative;
+  background: #FBF6EE;
+  border-radius: 16rpx;
+  padding: 28rpx 24rpx 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(80, 50, 30, 0.12);
+}
+
+.avatar-btn {
+  padding: 0;
+  margin: 0;
+  width: 120rpx;
+  height: 120rpx;
+  background: transparent;
+  line-height: normal;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+}
+
+.avatar-ph {
+  background: #EDE4D8;
+  color: #B49A7E;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-main {
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.nickname {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #3B2E25;
+}
+
+.user-tip {
+  font-size: 22rpx;
+  margin-top: 8rpx;
+}
+
+.user-field {
+  margin-top: 12rpx;
+}
+
+.save-btn {
+  margin-top: 24rpx;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 0;
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #8C6248;
+}
+
+.stat-num {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #8C6248;
+}
+
+.stat-ico {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.stat-sep {
+  width: 2rpx;
+  height: 64rpx;
+  background: #F0E8DE;
+}
+
+.info-line {
+  font-size: 26rpx;
+  color: #6B5445;
+  padding: 6rpx 0;
+}
+
+.phone-row {
+  display: flex;
+  margin-top: 16rpx;
+}
+
+.phone-btn {
+  flex: 1;
+  text-align: center;
+  background: #F3E9DD;
+  color: #8C6248;
+  border-radius: 28rpx;
+  padding: 12rpx 0;
+  font-size: 26rpx;
+  margin-right: 16rpx;
+}
+
+.phone-btn:last-child {
+  margin-right: 0;
+}

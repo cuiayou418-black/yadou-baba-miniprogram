@@ -1,0 +1,78 @@
+.orders-page {
+  padding-top: 0;
+}
+
+.orders-header {
+  margin: -24rpx -24rpx 20rpx;
+  padding: 20rpx 24rpx 0;
+  background: #FFFFFF;
+  border-bottom: 2rpx solid #F0E8DE;
+}
+
+.search-clear {
+  font-size: 24rpx;
+  color: #8C6248;
+}
+
+.status-tabs {
+  white-space: nowrap;
+  margin-top: 8rpx;
+}
+
+.status-tab {
+  display: inline-block;
+  padding: 20rpx 22rpx;
+  font-size: 27rpx;
+  color: #6B5445;
+  position: relative;
+}
+
+.status-tab.active {
+  color: #8C6248;
+  font-weight: 600;
+}
+
+.status-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 22rpx;
+  right: 22rpx;
+  bottom: 0;
+  height: 6rpx;
+  border-radius: 6rpx;
+  background: #8C6248;
+}
+
+.order-no {
+  font-size: 26rpx;
+  color: #6B5445;
+}
+
+.dish-line {
+  padding: 8rpx 0;
+}
+
+.dish-text {
+  font-size: 26rpx;
+  color: #3B2E25;
+}
+
+.dish-badges {
+  flex-wrap: wrap;
+  margin-top: 4rpx;
+}
+
+.empty-box {
+  text-align: center;
+  padding: 100rpx 0;
+}
+
+.go-btn {
+  width: 260rpx;
+  margin: 0 auto;
+}
+
+.list-foot {
+  text-align: center;
+  padding: 24rpx 0;
+}

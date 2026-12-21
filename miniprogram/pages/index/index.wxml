@@ -1,0 +1,131 @@
+<view class="page index-page">
+  <view class="hero">
+    <view class="hero-circle"></view>
+    <view class="hero-brand">{{shop.name}}</view>
+    <view class="hero-slogan">{{shop.slogan}}</view>
+    <view class="hero-foot">
+      <text class="hero-foot-text">本市区一份起送 · 免费配送</text>
+      <view class="hero-phone" data-phone="{{shop.phones[0]}}" catchtap="callPhone">订餐电话</view>
+    </view>
+  </view>
+
+  <view class="banner" bindtap="goBanner">
+    <image wx:if="{{banner.imageUrl}}" class="banner-bg" src="{{banner.imageUrl}}" mode="aspectFill" lazy-load />
+    <view class="banner-shade"></view>
+    <view class="banner-inner">
+      <view class="banner-kicker">招牌必点</view>
+      <view class="banner-title">{{banner.name || '香辣鸭头'}}</view>
+      <view class="banner-sub">{{banner.desc || '卤香入味 · 微辣更香'}}</view>
+      <view class="banner-btn">立即点单</view>
+    </view>
+  </view>
+
+  <view class="quick-grid">
+    <view class="quick-item" bindtap="goMenu">
+      <view class="ico ico-menu"></view>
+      <text class="quick-label">点单</text>
+      <text class="quick-desc">16 道招牌菜</text>
+    </view>
+    <view class="quick-sep"></view>
+    <view class="quick-item" bindtap="goOrders">
+      <view class="ico ico-order"></view>
+      <text class="quick-label">订单</text>
+      <text class="quick-desc">查看订单进度</text>
+    </view>
+    <view class="quick-sep"></view>
+    <view class="quick-item" bindtap="goAddress">
+      <view class="ico ico-address"></view>
+      <text class="quick-label">地址簿</text>
+      <text class="quick-desc">管理收货地址</text>
+    </view>
+    <view class="quick-sep"></view>
+    <view class="quick-item" data-phone="{{shop.phones[0]}}" bindtap="callPhone">
+      <view class="ico ico-phone"></view>
+      <text class="quick-label">联系商家</text>
+      <text class="quick-desc">订餐咨询</text>
+    </view>
+  </view>
+
+  <view class="notice-bar card">
+    <view class="notice-line">{{shop.notice}}</view>
+    <view class="notice-line muted">{{shop.riceTip}}；外地可抽真空邮寄</view>
+  </view>
+
+  <view class="section-title">
+    <text class="title">菜品分类</text>
+    <text class="muted" bindtap="goMenu">全部菜单</text>
+  </view>
+
+  <view class="cat-grid">
+    <block wx:for="{{categories}}" wx:key="_id">
+      <view class="cat-card" data-name="{{item.name}}" bindtap="goCategory">
+        <view class="cat-icon">{{item.name}}</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="section-title">
+    <text class="title">招牌推荐</text>
+    <text class="muted" bindtap="goMenu">查看全部</text>
+  </view>
+
+  <block wx:if="{{loading}}">
+    <view class="sk-card" wx:for="{{[1, 2]}}" wx:key="*this">
+      <view class="sk-img" style="width:160rpx;height:160rpx;"></view>
+      <view class="sk-lines">
+        <view class="sk-line" style="width:70%;"></view>
+        <view class="sk-line short"></view>
+        <view class="sk-line short"></view>
+      </view>
+    </view>
+  </block>
+
+  <view class="dish-grid" wx:else>
+    <block wx:for="{{recommend}}" wx:key="_id">
+      <view class="dish-cell">
+        <view class="dish-card">
+          <view class="dish-img" data-id="{{item._id}}" bindtap="goDish">
+            <image wx:if="{{item.imageUrl}}" class="img-cover" src="{{item.imageUrl}}" mode="aspectFill" lazy-load />
+            <view wx:else class="img-ph img-cover">{{item.name}}</view>
+          </view>
+          <view class="dish-body">
+            <view class="dish-name" data-id="{{item._id}}" bindtap="goDish">{{item.name}}</view>
+            <view class="dish-tags">
+              <text wx:if="{{item.spice}}" class="badge spice-{{item.spiceIndex}}">{{item.spice}}</text>
+              <text wx:if="{{item.tags.length}}" class="badge">{{item.tags[0]}}</text>
+            </view>
+            <view class="row between dish-bottom">
+              <text class="price"><text class="unit">¥</text>{{item.priceText}}</text>
+              <view class="add-btn {{justAddedKey === item._id ? 'pop' : ''}}" data-item="{{item}}" catchtap="addToCart">+</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <block wx:if="{{isAdmin}}">
+    <view class="section-title"><text class="title">商家管理</text></view>
+    <view class="menu-list">
+      <view class="menu-row" bindtap="goMerchantOrders">
+        <view class="ico ico-order"></view>
+        <text class="menu-row-text">订单管理</text>
+        <text class="muted">接单 / 配送 / 完成</text>
+        <view class="ico ico-arrow"></view>
+      </view>
+      <view class="menu-row" bindtap="goMerchantDishes">
+        <view class="ico ico-menu"></view>
+        <text class="menu-row-text">菜品管理</text>
+        <text class="muted">上架 / 编辑菜品</text>
+        <view class="ico ico-arrow"></view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:if="{{totalCount > 0}}" class="fixed-bottom">
+    <view class="bar-info">
+      <text class="bar-count">已选 {{totalCount}} 件 · 免配送费</text>
+    </view>
+    <button class="btn btn-primary btn-sm" bindtap="goMenu">继续点单</button>
+  </view>
+</view>

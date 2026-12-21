@@ -1,0 +1,103 @@
+<view class="page">
+  <view wx:if="{{!authorized}}" class="empty">
+    <view>当前微信账号不是商家管理员</view>
+    <view class="muted">请在云开发数据库 admins 集合中添加该微信的 openid</view>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{summary.pending > 0}}" class="pending-banner">
+      <view class="pending-text">有 {{summary.pending}} 笔新订单待接单</view>
+      <view class="btn btn-primary btn-sm" bindtap="handlePending">去处理</view>
+    </view>
+
+    <view class="sound-bar">
+      <text class="muted">声音提醒（小程序前台时响铃 + 振动）</text>
+      <switch checked="{{soundOn}}" bindchange="toggleSound" color="#8C6248" />
+    </view>
+
+    <view class="card range-card">
+      <view class="row between">
+        <text class="title">营收查询</text>
+        <text class="muted">按北京时间统计</text>
+      </view>
+      <view class="date-row">
+        <picker mode="date" value="{{startDate}}" bindchange="onStartDate">
+          <view class="date-box {{startDate ? '' : 'placeholder'}}">{{startDate || '开始日期'}}</view>
+        </picker>
+        <text class="date-sep">至</text>
+        <picker mode="date" value="{{endDate}}" bindchange="onEndDate">
+          <view class="date-box {{endDate ? '' : 'placeholder'}}">{{endDate || '结束日期'}}</view>
+        </picker>
+      </view>
+      <view class="row quick-row">
+        <view class="chip" data-key="today" bindtap="quickRange">今日</view>
+        <view class="chip" data-key="month" bindtap="quickRange">本月</view>
+        <view class="chip" data-key="last30" bindtap="quickRange">近 30 天</view>
+        <view class="chip" bindtap="clearRange">清空</view>
+      </view>
+      <view class="row range-actions">
+        <button class="btn btn-primary btn-sm" bindtap="loadAll">查询</button>
+      </view>
+      <view wx:if="{{rangeHint}}" class="range-hint">{{rangeHint}}</view>
+      <view wx:else class="range-label muted">当前区间：{{rangeLabel}}</view>
+    </view>
+
+    <view class="card stat-card">
+      <view class="stat">
+        <text class="stat-num">{{summary.pending}}</text>
+        <text class="muted">区间待接单</text>
+      </view>
+      <view class="stat">
+        <text class="stat-num">{{summary.orderCount}}</text>
+        <text class="muted">区间订单</text>
+      </view>
+      <view class="stat">
+        <text class="stat-num">¥{{summary.revenue}}</text>
+        <text class="muted">区间营收</text>
+      </view>
+    </view>
+
+    <view class="tabs">
+      <block wx:for="{{tabs}}" wx:key="key">
+        <view class="tab {{activeTab === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="switchTab">{{item.label}}</view>
+      </block>
+    </view>
+
+    <view class="order-card card" wx:for="{{orders}}" wx:key="_id">
+      <view class="row between" data-id="{{item._id}}" bindtap="goDetail">
+        <text class="order-no">{{item.orderNo}}</text>
+        <view class="row">
+          <text wx:if="{{item.payStatus === 'paid'}}" class="badge status-completed">已收款</text>
+          <text class="badge status-{{item.status}}">{{item.statusLabel}}</text>
+        </view>
+      </view>
+      <view class="muted">{{item.timeText}}</view>
+      <view class="divider"></view>
+      <view class="info-line">客户：{{item.name}} {{item.phone}}</view>
+      <view class="info-line">地址：{{item.address}}</view>
+      <view wx:if="{{item.remark}}" class="info-line remark">备注：{{item.remark}}</view>
+      <view class="divider"></view>
+      <block wx:for="{{item.items}}" wx:for-item="dish" wx:key="dishId">
+        <view class="row between dish-line">
+          <text>{{dish.name}}<text wx:if="{{dish.spice}}" class="badge">{{dish.spice}}</text><block wx:for="{{dish.condiments}}" wx:for-item="c" wx:key="*this"><text class="badge">{{c}}</text></block></text>
+          <text class="muted">× {{dish.count}}</text>
+        </view>
+      </block>
+      <view class="row between total-line">
+        <text>合计 <text class="price">¥{{item.totalText}}</text></text>
+        <view class="row actions" data-phone="{{item.phone}}">
+          <view class="btn btn-ghost btn-sm" data-phone="{{item.phone}}" catchtap="callPhone">联系客户</view>
+          <view wx:if="{{item.status === 'pending'}}" class="btn btn-primary btn-sm" data-id="{{item._id}}" data-status="accepted" catchtap="updateStatus">接单</view>
+          <view wx:if="{{item.status === 'accepted'}}" class="btn btn-primary btn-sm" data-id="{{item._id}}" data-status="delivering" catchtap="updateStatus">开始配送</view>
+          <view wx:if="{{item.status === 'delivering'}}" class="btn btn-primary btn-sm" data-id="{{item._id}}" data-status="completed" catchtap="updateStatus">完成</view>
+          <view wx:if="{{item.status !== 'completed' && item.status !== 'cancelled'}}" class="btn btn-danger btn-sm" data-id="{{item._id}}" data-status="cancelled" catchtap="updateStatus">取消</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{!loading && !orders.length}}" class="empty">
+      <view class="empty-art"></view>
+      <view class="empty-hint">{{rangeHint || '该日期区间内暂无订单'}}</view>
+    </view>
+  </block>
+</view>

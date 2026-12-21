@@ -1,0 +1,42 @@
+.search-box {
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 12rpx 24rpx;
+}
+
+.search-box input {
+  font-size: 26rpx;
+}
+
+.dish-card {
+  margin-top: 20rpx;
+}
+
+.dish-img {
+  width: 140rpx;
+  height: 140rpx;
+  flex-shrink: 0;
+}
+
+.dish-main {
+  flex: 1;
+  margin-left: 18rpx;
+}
+
+.dish-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.tags {
+  flex-wrap: wrap;
+  margin: 8rpx 0;
+}
+
+.actions {
+  flex-wrap: wrap;
+}
+
+.actions .btn {
+  margin-right: 12rpx;
+}

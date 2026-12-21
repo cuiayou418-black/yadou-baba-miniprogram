@@ -1,0 +1,165 @@
+.menu-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.menu-header {
+  padding: 20rpx 24rpx 16rpx;
+  background: #F6F2EC;
+}
+
+.search-clear {
+  font-size: 24rpx;
+  color: #8C6248;
+}
+
+.shop-card {
+  margin-top: 16rpx;
+  padding: 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.shop-logo {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 12rpx;
+  background: #8C6248;
+  color: #FFFFFF;
+  font-size: 36rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.shop-main {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.shop-name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.shop-desc {
+  font-size: 22rpx;
+  line-height: 1.4;
+}
+
+.shop-phone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #8C6248;
+  font-size: 22rpx;
+  margin-left: 16rpx;
+}
+
+.shop-phone .ico {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.menu-wrap {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.side {
+  width: 170rpx;
+  background: #EFE7DC;
+  flex-shrink: 0;
+}
+
+.side-item {
+  padding: 28rpx 16rpx;
+  font-size: 26rpx;
+  color: #6B5445;
+  text-align: center;
+}
+
+.side-item.active {
+  background: #FFFFFF;
+  color: #8C6248;
+  font-weight: 600;
+  border-left: 6rpx solid #8C6248;
+}
+
+.main {
+  flex: 1;
+  background: #FFFFFF;
+}
+
+.main-inner {
+  padding: 8rpx 20rpx 200rpx;
+}
+
+.search-tip {
+  padding: 12rpx 0;
+}
+
+.dish-row {
+  display: flex;
+  padding: 22rpx 0;
+  border-bottom: 2rpx solid #F5EFE7;
+}
+
+.dish-img {
+  width: 160rpx;
+  height: 160rpx;
+  flex-shrink: 0;
+}
+
+.dish-main {
+  flex: 1;
+  margin-left: 18rpx;
+}
+
+.dish-name {
+  font-size: 29rpx;
+  font-weight: 600;
+}
+
+.dish-tags {
+  flex-wrap: wrap;
+  margin: 6rpx 0;
+}
+
+.desc {
+  font-size: 22rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dish-bottom {
+  margin-top: 10rpx;
+}
+
+.dish-price {
+  font-size: 32rpx;
+}
+
+.bar-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.bar-price {
+  font-size: 34rpx;
+}
+
+.list-foot {
+  text-align: center;
+  padding: 24rpx 0 8rpx;
+}
+
+.list-end {
+  height: 60rpx;
+}
